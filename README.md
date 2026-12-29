@@ -1,19 +1,19 @@
-# Raricy 2.0（聪明山 2.0）
+# Raricy 2.0
 
-这里是 Raricy 2.0 的前期规划仓库。目前暂不写代码，先把想法、数据表、安全和页面规矩理清楚，等新模型就位后直接照着文档开工。
+Raricy 2.0（聪明山 2.0）前期规划与设计仓库。当前处于方案收敛阶段，待核心文档定稿并切换至目标模型后进入代码实现。
 
-## 现在先看什么
+## 现有文档
 
-| 文件 | 是干嘛的 |
+| 文件 | 说明 |
 | --- | --- |
-| [docs/00-planning-workflow.md](docs/00-planning-workflow.md) | 咱俩怎么配合 AI 做规划（含手机端用法 + 可复制指令） |
-| [docs/01-raricy2-brief.md](docs/01-raricy2-brief.md) | 2.0 初始想法：一期做什么、二期留什么位置 |
-| [docs/02-raricy1-reusable-assets.md](docs/02-raricy1-reusable-assets.md) | 1.0 哪些现成代码可以直接搬、哪些老坑要避开 |
-| [DESIGN.md](DESIGN.md) | 全站界面和动效设计规范 |
+| [docs/00-planning-workflow.md](docs/00-planning-workflow.md) | 规划协作流程、工具配置与阶段安排 |
+| [docs/01-raricy2-brief.md](docs/01-raricy2-brief.md) | 立项简报、一期范围与二期预留方向 |
+| [docs/02-raricy1-reusable-assets.md](docs/02-raricy1-reusable-assets.md) | 1.0 可复用资产与历史问题整理 |
+| [DESIGN.md](DESIGN.md) | 全站 UI/UX 设计规范 |
 
-## 规划进度（点进去直接讨论）
+## 规划阶段
 
-1. **[Issue #1](https://github.com/Raricy-dev/Raricy-2.0/issues/1)**：先让 AI 帮我们打破思路，挑 1～2 个真正好玩的点子
-2. **[Issue #2](https://github.com/Raricy-dev/Raricy-2.0/issues/2)**：定好技术方案和数据表（`docs/03`）
-3. **[Issue #3](https://github.com/Raricy-dev/Raricy-2.0/issues/3)**：定好 HTML 沙箱安全和部署方式（`docs/04`）
-4. **[Issue #4](https://github.com/Raricy-dev/Raricy-2.0/issues/4)**：定好有哪些页面和写代码规矩（`docs/05`）
+1. [Issue #1：方向发散与核心形态讨论](https://github.com/Raricy-dev/Raricy-2.0/issues/1)
+2. [Issue #2：技术选型与数据模型（docs/03）](https://github.com/Raricy-dev/Raricy-2.0/issues/2)
+3. [Issue #3：HTML 沙箱安全与部署方案（docs/04）](https://github.com/Raricy-dev/Raricy-2.0/issues/3)
+4. [Issue #4：页面架构与开发规范（docs/05）](https://github.com/Raricy-dev/Raricy-2.0/issues/4)
