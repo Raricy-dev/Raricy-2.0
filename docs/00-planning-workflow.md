@@ -1,50 +1,54 @@
-# Raricy 2.0 前期规划协作流（v2 · 低耗能 · 不封死模型思考）
+# Raricy 2.0 怎么一起做规划（大白话版）
 
-> 适用于双人（我 + 站长）在等待新模型施工前的完整规划阶段。
-> 核心思路：**把脑力整理、方案推演与漏洞排查交给 Gemini 和 ChatGPT，两人只负责「挑灵感」和「拍板关键分叉」；只给模型清晰的处境、目标与底线，不加多余的格式牢笼。**
-
----
-
-## 仓库与工具分工
-
-- **GitHub 仓库（唯一真相源）**：`Raricy-dev/Raricy-2.0`
-  - 规划期直接在 `main` 维护定稿文档，不折腾分支与 PR；
-  - 用 **GitHub Issues** 当双人异步拍板留言板。
-- **双边 AI 工作区（跨模型互补）**：
-  - **Gemini App**：建一个 `Raricy 2.0` **笔记本（Notebook）** 存放仓库定稿文档（日常指令可直接写进笔记本，或另存为可随时 `/` 调用的 **Skill**）。
-  - **ChatGPT**：建一个 `Raricy 2.0` **Project** 存放同一批定稿文档与同一份日常指令。
-  - **同步习惯**：每次 `main` 新增或更新定稿 `.md`，两边顺手花 10 秒同步上传即可。
+最近咱俩精力都有限，而且还要等新模型来写代码。所以原则很简单：**费脑子的整理、想方案、查漏洞都交给 AI，咱俩只管「挑喜欢的点子」和「拍板做决定」。**
 
 ---
 
-## 执行路线
+## 一、准备工作（5 分钟）
 
-### 第一步：破框逛菜单（防止被 1.0 惯性和大厂模板锁死）
-- **Issue #1（破框灵感）**：两人分别用文末的「破框指令」跑一次 Gemini 和 ChatGPT，把两份思路贴进 Issue。
-- **双人动作**：像逛菜单一样筛选，只挑出真正让两人眼睛一亮的灵魂方向（其余直接划掉，不陷入空转辩论）。
-- **落盘**：让 AI 评估挑中方向的一期极轻落地方式或架构预留钩子，补进 `docs/01-raricy2-brief.md`。
-
-### 第二步：慢节奏锁死 3 份核心蓝图（防后期维护与返工爆炸）
-在 GitHub 开 3 个 Issue，按精力节奏（如一周 1 份，每次 15～20 分钟）逐个推进。三份按归档主题划分，讨论时允许模型主动指出跨主题的联动隐患：
-
-| Issue | 目标定稿 | 核心要锁死的命门 |
-| --- | --- | --- |
-| **Issue #2** | `docs/03-stack-and-schema.md` | 技术栈、核心数据模型、二期与新灵魂机制的零重写预留口 |
-| **Issue #3** | `docs/04-sandbox-and-security.md` | HTML 独立域沙箱、鉴权与匿名脱敏红线、部署备份与升级回滚 |
-| **Issue #4** | `docs/05-pages-and-build-rules.md` | 全站路由与页面壳映射 `DESIGN.md`、给未来新模型的施工红线 |
-
-**每份的 3 步闭环**：
-1. **AI 提出默认方案与关键分叉**：一边 AI 基于已有定稿，先给出默认最佳实践，只把真正影响方向的分叉项整理贴进 Issue（并标明默认推荐）。
-2. **双人轻量拍板**：两人抽空在 Issue 下异步回复（没意见直接走默认，只聊有分歧的点）。
-3. **跨模型排雷 + 锁版**：一边 AI 根据结论吐出无歧义定稿放进 `main` → 另一家模型做跨模型排雷（只抓真正的返工/一致性/安全硬伤，无硬伤直接通过）→ 修订锁版并同步到两边工作区。
-
-### 第三步：收口待命（等新模型发令）
-- 全套核心文档（`DESIGN.md` + `docs/01`～`05`）齐活后，做一次跨文档一致性快检，打 **`spec-v1.0`** Tag。
-- 等新模型就位，直接照这套蓝图原地开写代码。
+1. **我用 Gemini App**：建一个叫 `Raricy 2.0` 的 **笔记本**（日常指令可以直接写进笔记本，或者存成一个随时调用的 **Skill**）。
+2. **你用 ChatGPT**：建一个叫 `Raricy 2.0` 的 **Project**。
+3. **两边放一样的文件**：把仓库里的 `DESIGN.md` 和 `docs/` 里的文件放进去，再贴上文末的「日常指令」。
+   - **用手机也完全行**：直接在添加来源时粘贴下面 4 个链接就行（电脑传过的话，手机会自动同步）：
+     - `https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/DESIGN.md`
+     - `https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/00-planning-workflow.md`
+     - `https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/01-raricy2-brief.md`
+     - `https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/02-raricy1-reusable-assets.md`
+4. **装个 GitHub App**：咱们用仓库的 **Issues**（就像 4 个单独的讨论帖）来留言拍板，回复会有通知，不会像微信聊天那样被刷没。
 
 ---
 
-## 附 1：日常规划指令（贴进 Gemini 笔记本/Skill 与 ChatGPT Project）
+## 二、一共只做 4 步（慢慢来，不赶进度）
+
+### 第 1 步：先打开脑洞，别被 1.0 框住（[Issue #1](https://github.com/Raricy-dev/Raricy-2.0/issues/1)）
+1. 咱俩各自把文末的「脑洞指令」发给 Gemini 和 ChatGPT；
+2. 把两个 AI 给的点子都粘到 **Issue #1** 下面；
+3. 像逛菜单一样看一眼，只挑出 **1～2 个咱俩都觉得很酷的点子**（没感觉的直接跳过），记进 `docs/01-raricy2-brief.md`。
+
+### 第 2～4 步：把最容易导致返工的 3 件事定死
+按顺序来，有空就推一步（比如一周过 1 个，每次花 15 分钟）：
+
+- **[Issue #2](https://github.com/Raricy-dev/Raricy-2.0/issues/2) → 存成 `docs/03-stack-and-schema.md`**：决定用什么技术、数据表怎么设计，顺便给二期功能留好位置。
+- **[Issue #3](https://github.com/Raricy-dev/Raricy-2.0/issues/3) → 存成 `docs/04-sandbox-and-security.md`**：保证用户上传的 HTML 绝对安全、匿名评论不泄密，定好怎么部署和备份。
+- **[Issue #4](https://github.com/Raricy-dev/Raricy-2.0/issues/4) → 存成 `docs/05-pages-and-build-rules.md`**：列清楚全站有哪些页面、怎么遵守 `DESIGN.md`，定好将来交给新模型写代码的规矩。
+
+**每件事固定走 3 小步：**
+1. **让 AI 先出方案**：让一边 AI 根据已有文档给出推荐做法，只把需要咱俩拿主意的几个关键问题贴到对应 Issue 里。
+2. **咱俩抽空回一句话**：没意见就按 AI 推荐的来，只针对有分歧的地方聊两句。
+3. **写定稿 + 另一家 AI 查漏**：让一边 AI 整理出最终文档，丢给另一家 AI 检查有没有硬伤（没大问题就直接通过）→ 存进仓库 `docs/` → 两边顺手把新文件传进各自的笔记本 / Project。
+
+> **手机怎么存定稿进仓库？**
+> - **直接存**：手机浏览器打开 `docs/` 目录 → 点右上角 `+` → `Create new file` → 粘贴内容保存；
+> - **更偷懒**：直接把定稿贴在 Issue 最后一楼，等坐电脑前让本地 AI 一句话帮你存进去并推送。
+
+---
+
+## 三、全部定完后
+`DESIGN.md` + `docs/01`～`05` 全部齐活后，等新模型上线，直接把仓库丢给它照着写代码就行。
+
+---
+
+## 附 1：日常指令（建 Gemini 笔记本/Skill、ChatGPT Project 时贴进去）
 
 ```text
 我们是 2 人小团队，正在规划 Raricy 2.0（暂不写代码，等新模型落地）。最近精力有限，希望你帮我们扛起主要思考负担：
@@ -56,7 +60,7 @@
 
 ---
 
-## 附 2：第一步破框指令（Gemini 与 ChatGPT 各跑一次）
+## 附 2：第 1 步用的脑洞指令（Gemini 和 ChatGPT 各发一次）
 
 ```text
 请先读完仓库里的 DESIGN.md、01-raricy2-brief.md 和 02-raricy1-reusable-assets.md。
