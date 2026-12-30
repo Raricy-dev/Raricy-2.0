@@ -2,7 +2,7 @@
 
 本流程用于开发前的双人规划阶段（暂缓写代码，等待目标模型投入开发）。
 
-整体采用**自顶向下**的顺序：先面向具体页面和功能，以文件树形式把全站层级与每页包含的功能定清楚，再由页面树反向推导底层技术、数据模型与安全边界。由于双方近期精力有限，信息整理、方案起草和漏洞检查主要交给 Gemini 与 ChatGPT，两人负责判断方向与做关键决定。
+整体推进顺序遵循自然的构思路径：**先明确「我们想做哪些东西」并头脑风暴慢慢展开 → 把确定的内容整理成「页面与功能文件树」 → 由页面树反向推导底层技术、数据模型与安全方案**。由于双方近期精力有限，信息整理、方案起草和漏洞检查主要交给 Gemini 与 ChatGPT，两人负责提出想法、判断方向与做关键决定。
 
 ---
 
@@ -23,19 +23,19 @@
 
 ## 二、推进步骤
 
-### 阶段 1：方向发散与核心形态讨论（[Issue #1](https://github.com/Raricy-dev/Raricy-2.0/issues/1)）
+### 阶段 1：我们想做哪些东西（[Issue #1](https://github.com/Raricy-dev/Raricy-2.0/issues/1)）
 
-先重新审视 `01-raricy2-brief.md` 和初始页面树 `03-site-tree.md`，避免思路被 1.0 的旧结构或常见社区模板限制。
+这是整套规划的起点，先不急着定页面结构或技术细节，也不受既有草稿限制：
 
-1. 双方分别复制 Issue #1（或附 2）中的指令发给 Gemini 和 ChatGPT，把结果发到 Issue #1 评论区。
-2. 两人各自有空时查看评论，挑选 1～2 个值得投入的核心功能或方向，其余舍弃。
-3. 明确所选方向在一期的实现范围（或二期需要提前留什么位置），补充进 `docs/01-raricy2-brief.md`。
+1. 两人先各自把想在 Raricy 2.0 里做的东西列到 Issue #1（可以是模糊念头、具体玩法、1.0 没做好的遗憾，或单纯觉得有意思的功能）。
+2. 把两人的想法连同附 2 的指令发给 Gemini 和 ChatGPT，让 AI 顺着这些方向头脑风暴、向外延伸更多可能性，同时补充我们没想到的角度。
+3. 在评论区慢慢展开讨论，最后筛选出确认要做的清单，分清一期要做与二期预留，更新到 `docs/01-raricy2-brief.md`。
 
-### 阶段 2：确定全站页面与功能树（[Issue #2](https://github.com/Raricy-dev/Raricy-2.0/issues/2)）
+### 阶段 2：整理为全站页面与功能树（[Issue #2](https://github.com/Raricy-dev/Raricy-2.0/issues/2)）
 
-以 `docs/03-site-tree.md` 为基础，直接按页面层级和功能清单逐项增删、合并与明确边界：
+把阶段 1 确定下来的「想做的东西」落到具体页面上，以文件树形式定稿 `docs/03-site-tree.md`：
 
-- 明确全站有哪些页面、页面之间的父子与跳转关系、每个页面包含哪些一期功能与二期预留。
+- 明确全站有哪些页面、页面之间的层级和跳转关系、每个页面包含哪些一期功能与二期预留。
 - 细节较多的核心页面，按需要拆分到 `docs/pages/` 目录下单独写清功能、权限、边界状态和对应的 `DESIGN.md` 规范；简单页面直接保留在总树中即可。
 - 这一步完成后，整站能看到、能用到的功能全部锁定。
 
@@ -62,8 +62,8 @@
 ## 附 1：日常规划指令（建 Gemini 笔记本/Skill、ChatGPT Project 时贴进去）
 
 ```text
-我们是 2 人团队，目前处于 Raricy 2.0 的前期规划阶段（暂不写代码，后续交由新模型实现）。规划以「页面与功能文件树（docs/03-site-tree.md）」为核心，先定清楚页面层级与功能，再反推底层数据与安全。近期决策精力有限，请协助承担主要的分析与整理工作：
-- 优化目标：在 2 人团队长期可维护的前提下，控制页面总数与维护成本，并为二期功能（高级故事、代部署、双货币、站内 AI）提前留好位置；避免过度设计，也避免为图一时省事埋下返工隐患。
+我们是 2 人团队，目前处于 Raricy 2.0 的前期规划阶段（暂不写代码，后续交由新模型实现）。整体推进顺序是：先发散明确「我们想做哪些东西」，再整理为「页面与功能文件树（docs/03-site-tree.md）」，最后由页面树反推数据模型与安全方案。近期决策精力有限，请协助承担主要的分析与整理工作：
+- 优化目标：在 2 人团队长期可维护的前提下，控制页面总数与维护成本，并为二期功能提前留好位置；避免过度设计，也避免为图一时省事埋下返工隐患。
 - 沟通方式：有明确工程共识的细节直接给出推荐方案，只把真正影响整体方向的关键问题提出来讨论，并标注默认推荐项，表述保持简洁清晰。
 - 定稿要求：确定方案后，输出结构清晰、无歧义、可直接作为开发依据的 Markdown 文档。
 - 检查模式：当要求审查另一份方案时，只指出会导致大返工、前后文档矛盾或安全风险的实质性问题；如果没有硬伤就直接说明通过，不必硬凑修改意见。
@@ -73,21 +73,28 @@
 - https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/DESIGN.md
 - https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/01-raricy2-brief.md
 - https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/02-raricy1-reusable-assets.md
-- https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/03-site-tree.md
+- https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/03-site-tree.md（阶段 2 定稿后生效）
 - https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/04-stack-and-schema.md（阶段 3 定稿后生效）
 - https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/05-sandbox-and-security.md（阶段 4 定稿后生效）
 ```
 
 ---
 
-## 附 2：阶段 1 方向发散指令（同 Issue #1）
+## 附 2：阶段 1 头脑风暴指令（同 Issue #1）
 
 ```text
-请先阅读以下 4 份项目文档（若当前工作区已导入对应文件则直接阅读，否则请通过链接获取最新内容）：
+请先阅读以下 3 份项目背景文档（若当前工作区已导入对应文件则直接阅读，否则请通过链接获取最新内容）：
 - https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/DESIGN.md
 - https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/01-raricy2-brief.md
 - https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/02-raricy1-reusable-assets.md
-- https://raw.githubusercontent.com/Raricy-dev/Raricy-2.0/main/docs/03-site-tree.md
 
-在正式敲定全站页面树和底层技术前，我们希望重新审视 01 简报和 03 初始页面树中的既有设想，避免被 1.0 的旧结构或常见社区模板局限。请直接指出当前页面结构中容易流于常规的假设，并结合「邀请制小规模社区、DESIGN.md 的视觉气质、单文件 HTML / Reactive MD / 故事 / 实时讨论」这些特点，提出若干更具辨识度、且 2 人团队长期可维护的核心产品机制或页面形态建议（最好说明它会落在哪一层页面或改变现有页面树的哪部分）。内容保持精炼，便于我们筛选出 1～2 个重点方向。
+我们目前处在最起点——先不急着讨论页面怎么排或技术怎么写，而是想把「我们到底想在 Raricy 2.0 里做哪些东西」彻底展开聊透，避免被 1.0 的既有结构或常见社区模板限制。
+
+以下是我们目前想做或感兴趣的方向（没有补充时请直接基于 01 简报展开）：
+[在这里粘贴两人列出的零散想法，留空也可以]
+
+请结合「邀请制小规模社区、DESIGN.md 的视觉气质、以及 2 人团队长期可维护」这些前提，顺着我们的想法向外延展：
+1. 帮我们展开更多值得做的具体玩法、体验或社区机制，尤其关注小社区能做出特色、但传统大平台很难做的东西；
+2. 指出现有 01 简报里哪些设想偏保守、或者其实可以换一种更有意思的做法。
+内容保持精炼好读，方便我们边聊边筛选，逐步收拢出最终想做的清单。
 ```
